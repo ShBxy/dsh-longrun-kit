@@ -40,6 +40,10 @@ Prerequisites: a DSH profile that can load local Host bundles; Node.js 24+ (test
 
 ## Verification snapshot (our own environment, not a guarantee)
 
+![DSH Longrun Kit v0.2.0 self-test summary: two Host plugins and seven tools, with the mail and context measurements described below](docs/selftest-summary.png)
+
+*Self-test summary card from the author's environment, not a product UI screenshot. These plugins add Host tools rather than a standalone panel.*
+
 - Mail: real two-way delivery with an ordinary email mailbox. The incoming reply was HTML-only; `mail_read` derived its text (`body_text_source: "html"`). Mailbox send quota at time of test: 100/month.
 - Context: a compaction attempt that first failed with an unreachable IPv6 endpoint succeeded after setting `dns.setDefaultResultOrder('ipv4first')` in the Host process. Measured tokens: **445,525 → 59,893** immediately after a compaction, then **22,076** on the next request. The compaction is written by DSH's own `@deepseek-ai/dsh-compaction-basic`, not by custom log editing.
 - Wake-up: an unrelated built-in scheduled task delivered a message into the same session; the context guard survived the turn boundary. Scheduling itself is a DSH built-in and is not part of this kit.

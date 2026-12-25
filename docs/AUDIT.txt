@@ -58,3 +58,14 @@ Clean-profile activation retest (separate from this static audit):
   The isolated home held no credentials; no mail send, model request or real
   compaction was made there. Full functional re-test in a clean profile remains
   pending for any release that wants to claim it. Details: docs/VERIFICATION.md.
+
+Addendum 2026-12-25 ~16:01 +08 (distribution asset; no runtime code change):
+  Added docs/selftest-summary.png (1600x1000, 401,498 bytes, SHA-256
+  6fb729326d95345f2d09f6b47aaa71efccdc62e223305fda519cdf314e18263f),
+  a locally rendered self-test result card (explicitly not a UI screenshot),
+  and linked it with a caption in README.md. The card contains only claims
+  already documented in README.md / docs/VERIFICATION.md.
+  No plugin source, package metadata, cordis.patch.yml, locale, or LICENSE
+  changed. Re-ran node --check (both exit 0), parsed both package JSON files,
+  and repeated the privacy scan over all 17 non-LICENSE text files: 0 hits
+  across the 10 checked patterns. Repository now also tracks one PNG.
