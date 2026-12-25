@@ -53,3 +53,10 @@ Audit result and what was checked: see `docs/AUDIT.txt`. The first audit had cau
 - [x] Version remains 0.2.0 for this first public release; any later functional change should update the version/changelog.
 
 Repository: <https://github.com/ShBxy/dsh-longrun-kit>
+
+## 5. Release-tarball packaging check — 2026-12-25 16:17 +08
+
+- Built `dsh-mails-dev-0.2.0.tgz` (8,890 bytes) and `dsh-context-steward-0.2.0.tgz` (7,910 bytes) with `npm pack`; each contains eight package files. Extracted files were SHA-256-identical to the staged source files, including both JavaScript entrypoints and package manifests.
+- Attached both tarballs to [Release v0.2.0](https://github.com/ShBxy/dsh-longrun-kit/releases/tag/v0.2.0). Anonymous HTTPS downloads of both returned HTTP 200 with matching byte counts and hashes at `2026-12-25T08:17:22.766Z` (16:17:22 +08).
+- In a fresh isolated `DSH_HOME` with a fresh `web` profile and no credentials, `dsh plugin --profile tar-url add <public asset URL>` exited 0 for both tarballs. The profile package manifest contained both GitHub asset URLs, `--dump-config` exited 0 and showed both plugin rows, and the isolated loopback host returned HTTP 401 at `2026-12-25T08:17:55.813Z` with 0 stderr lines and no activation warnings.
+- Scope: this check covers packaging, download, install, profile composition and boot only. It did not re-run credential-backed mail delivery, model calls, tool-registry probing or live compaction. The clean-profile tool-name probe is recorded in section 3 and the author-environment functional checks in sections 1–2. Package source and runtime configuration were not changed for this distribution step.

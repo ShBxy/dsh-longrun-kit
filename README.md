@@ -38,6 +38,20 @@ Prerequisites: a DSH profile that can load local Host bundles; Node.js 24+ (test
    The standard preset already contains a scoped compaction-basic, command-compact and tool-result-pruner group. The Host plugin's `ctx.get('compaction')` could not see that group until the root-level `@deepseek-ai/dsh-compaction-basic` row was enabled. Verify your deployment's service lookup; do not enable the root row blindly on a different DSH version.
 4. Both packages declare `engines.dsh` (`>=0.3.0-rc.5 <0.4.0`) and peer-depend on `@deepseek-ai/dsh-tools` in the same range; DSH resolves that peer from its running installation. No manual `node_modules` symlink was needed in the clean-profile retest. If your launcher cannot install local directories, use its equivalent **Add plugin** flow.
 
+For a direct install without cloning, use the prebuilt tarballs attached to the [v0.2.0 GitHub Release](https://github.com/ShBxy/dsh-longrun-kit/releases/tag/v0.2.0). They are produced with `npm pack` from the two package directories and are not an npm registry publication:
+
+```sh
+dsh plugin --profile <name> add https://github.com/ShBxy/dsh-longrun-kit/releases/download/v0.2.0/dsh-mails-dev-0.2.0.tgz
+dsh plugin --profile <name> add https://github.com/ShBxy/dsh-longrun-kit/releases/download/v0.2.0/dsh-context-steward-0.2.0.tgz
+```
+
+| Release asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `dsh-mails-dev-0.2.0.tgz` | 8,890 | `8b7f8a549d08ddb0fe1af5f6c18f34e3baf67f7b8f5891ebf125a1efacda2c62` |
+| `dsh-context-steward-0.2.0.tgz` | 7,910 | `e418bb0825b5a80a14b777203f5f4fad2e0ae9e3996e323fae564906473f802f` |
+
+Both public URLs were installed in fresh isolated `web` profiles on DSH `0.3.0-rc.5` on 2026-12-25; both package rows were present in the composed profile and the loopback host booted with zero stderr lines. That was a packaging check without credentials, mail delivery, model calls or live compaction. See [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+
 ## Verification snapshot (our own environment, not a guarantee)
 
 ![DSH Longrun Kit v0.2.0 self-test summary: two Host plugins and seven tools, with the mail and context measurements described below](docs/selftest-summary.png)

@@ -69,3 +69,22 @@ Addendum 2026-12-25 ~16:01 +08 (distribution asset; no runtime code change):
   changed. Re-ran node --check (both exit 0), parsed both package JSON files,
   and repeated the privacy scan over all 17 non-LICENSE text files: 0 hits
   across the 10 checked patterns. Repository now also tracks one PNG.
+
+Addendum 2026-12-25 ~16:18 +08 (release-tarball assets and install docs; no
+runtime code or package metadata change):
+  Built two npm-pack tarballs from the unchanged package directories and attached
+  them to https://github.com/ShBxy/dsh-longrun-kit/releases/tag/v0.2.0.
+  dsh-mails-dev-0.2.0.tgz: 8,890 bytes; SHA-256
+  8b7f8a549d08ddb0fe1af5f6c18f34e3baf67f7b8f5891ebf125a1efacda2c62
+  dsh-context-steward-0.2.0.tgz: 7,910 bytes; SHA-256
+  e418bb0825b5a80a14b777203f5f4fad2e0ae9e3996e323fae564906473f802f
+  Extracted package files hash-matched the staged source. Anonymous downloads
+  returned HTTP 200 with matching hashes. Both public asset URLs installed with
+  exit 0 into a fresh isolated web profile and composed both plugin rows; that
+  profile booted on loopback (HTTP 401) with zero stderr lines. No credentials,
+  model calls, mail sends or compaction were used in that isolated check.
+  README.md, docs/VERIFICATION.md and docs/AUDIT.txt were updated for these
+  distribution facts. Re-ran node --check on both entrypoints (exit 0), parsed
+  both package JSON files, and repeated the privacy scan over all 17
+  non-LICENSE text files after the edits: 0 hits. No new source file was added
+  to the repository by this packaging step; the tarballs are Release assets.
