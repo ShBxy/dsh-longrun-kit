@@ -9,6 +9,8 @@ A small, extractable set of DeepSeek Harness (DSH) Host plugins for a long-runni
 
 Status: **initial public source release (2026-12-25)** at [`ShBxy/dsh-longrun-kit`](https://github.com/ShBxy/dsh-longrun-kit). Both plugins (v0.2.0) were self-tested inside DSH `0.3.0-rc.5` on a Windows host. This project is not affiliated with DeepSeek or mails.dev. No paid support is included. The packages are not published to npm yet.
 
+Need installation or customization help? See the independent [DSH Longrun services page](https://shbxy.github.io/dsh-longrun-service/) for scope, boundaries, and initial reference prices. The code here remains free under MIT; support is optional and separately scoped.
+
 > Author's runtime note (2026-12-25): the long-running session later switched its active context compressor to the community plugin `dsh-active-compression` 0.6.0 (MIT, npm) and disabled this self-written steward. The steward is kept here as a small reference/fallback, not as the currently enabled compressor. Do not run it alongside another context compressor that owns the same tool names.
 
 ## Why
