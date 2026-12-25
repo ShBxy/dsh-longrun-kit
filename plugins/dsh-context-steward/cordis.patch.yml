@@ -1,0 +1,13 @@
+# dsh-context-steward: context-budget tools + pre-step/idle compaction guard.
+# No secrets. State is a token-count-only JSON file; use an absolute path or a
+# path you are happy to create relative to the DSH process working directory.
+# sessionId "" applies to every session; set one id to target a single session.
+- insert:
+    - id: dsh-context-steward
+      name: dsh-context-steward
+      config:
+        autoCompactAt: 220000
+        cooldownMs: 900000
+        timeoutMs: 900000
+        sessionId: ""
+        statePath: context-steward-state.json

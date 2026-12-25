@@ -1,0 +1,39 @@
+{
+  "name": "dsh-mails-dev",
+  "version": "0.2.0",
+  "description": "Email for DeepSeek Harness through mails.dev: send mail, search and read an inbox, wait for verification codes.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "email",
+    "mails.dev",
+    "agent-inbox"
+  ],
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.3.0-rc.5 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.5 <0.4.0"
+  }
+}

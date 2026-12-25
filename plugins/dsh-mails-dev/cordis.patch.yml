@@ -1,0 +1,12 @@
+# dsh-mails-dev bundle: registers the mail tools and mailbox status prompt.
+# Replace mailbox with the address you claimed at mails.dev.
+# Secrets are NOT stored here. Store the API key in the DSH credential store as
+# the api-key record "dsh-mails-dev/default" (the plugin reads it per call).
+- insert:
+    - id: dsh-mails-dev
+      name: dsh-mails-dev
+      config:
+        mailbox: agent@example.com
+        apiBase: https://api.mails.dev
+        timeoutMs: 30000
+        systemPrompt: true

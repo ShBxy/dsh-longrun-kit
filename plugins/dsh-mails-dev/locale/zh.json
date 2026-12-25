@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mails.dev 邮箱",
+    "description": "通过 mails.dev 为配置的邮箱发信、搜索和读取收件箱、等待验证码。API 密钥保存在 DSH 凭据库，邮件正文属于不可信外部数据。"
+  }
+}

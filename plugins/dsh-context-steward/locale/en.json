@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Context steward",
+    "description": "Shows this session's context-pressure budget, queues manual compaction for the next model pre-step or idle, and automatically compacts the designated session when pressure crosses a lower configurable threshold."
+  }
+}

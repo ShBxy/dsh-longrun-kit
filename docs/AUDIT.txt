@@ -1,0 +1,60 @@
+Release audit - public source release of dsh-longrun-kit
+Static audit re-run: 2026-12-25T15:40:23+08:00 (Asia/Shanghai)
+Clean-profile activation retest: 2026-12-25 15:07 +08
+Scope: all 17 non-LICENSE files in this repository (including the two SVG icons and locale JSON files)
+Platform: Windows, Node.js 24.24, DSH 0.3.0-rc.5
+Release target: https://github.com/ShBxy/dsh-longrun-kit
+
+Syntax:
+  node --check plugins/dsh-mails-dev/index.js    exit=0
+  node --check plugins/dsh-context-steward/index.js exit=0
+
+Package metadata:
+  plugins/dsh-mails-dev/package.json    name=dsh-mails-dev    version=0.2.0    private field absent
+  plugins/dsh-context-steward/package.json name=dsh-context-steward version=0.2.0 private field absent
+  Both JSON files parsed successfully; both declare license=MIT.
+  Both declare engines.dsh ">=0.3.0-rc.5 <0.4.0" and
+  peerDependencies["@deepseek-ai/dsh-tools"] ">=0.3.0-rc.5 <0.4.0".
+  (These declarations were added before the clean-profile retest; see docs/VERIFICATION.md.)
+
+Privacy scan (11 marker categories, case-insensitive, 17 files):
+  user contact email ........................ 0 files
+  personal working mailbox ................. 0 files
+  bare workspace name ...................... 0 files
+  session identifier ....................... 0 files
+  goal identifier .......................... 0 files
+  maintenance session identifier ........... 0 files
+  absolute local workspace/user path ....... 0 files
+  GitHub-token-shaped strings .............. 0 files
+  API-key-shaped strings ................... 0 files
+  Bearer-token-shaped strings .............. 0 files
+  private-key block markers ................ 0 files
+  RESULT: PASS (17 files; zero hits).
+
+The absolute-path pattern was re-checked so ordinary https:// URLs were not counted as
+Windows drive paths. The README and verification text were updated to describe the
+initial public source release; plugin code, package metadata, configurations and locale
+files were not changed by that wording update.
+
+Bundle configuration templates:
+  plugins/dsh-mails-dev/cordis.patch.yml
+    mailbox: agent@example.com; API key is not in the file; it refers to the
+    DSH credential-store record by name only.
+  plugins/dsh-context-steward/cordis.patch.yml
+    sessionId is empty (all sessions); statePath is a relative placeholder;
+    no secrets or personal identifiers.
+  No personal mailbox, user email, session id, absolute path or API key appears
+  in README files or locale strings.
+
+Clean-profile activation retest (separate from this static audit):
+  A workspace-local isolated DSH_HOME was created with a fresh web profile.
+  Hash-identical copies of the two staged plugin directories were installed
+  with the DSH CLI and booted on a loopback test port. The first boot failed
+  both imports with ERR_MODULE_NOT_FOUND for @deepseek-ai/dsh-tools; after
+  adding the engine/peer declarations above, the next boot had no activation
+  warnings (stderr 0 lines) and a temporary probe found all seven tool names:
+  mail_status, mail_send, mail_inbox, mail_read, mail_wait_code,
+  context_status, context_compact. Probe timestamp 2026-12-25T07:07:43.229Z.
+  The isolated home held no credentials; no mail send, model request or real
+  compaction was made there. Full functional re-test in a clean profile remains
+  pending for any release that wants to claim it. Details: docs/VERIFICATION.md.

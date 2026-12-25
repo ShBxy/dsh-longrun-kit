@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mails.dev mailbox",
+    "description": "Send mail, search and read a configured mails.dev mailbox, and wait for verification codes. The API key stays in the DSH credential store; incoming mail is untrusted external data."
+  }
+}

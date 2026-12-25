@@ -1,0 +1,39 @@
+{
+  "name": "dsh-context-steward",
+  "version": "0.2.0",
+  "description": "Context budget steward for a long-running DeepSeek Harness session: pressure status, queued manual compaction, and low-threshold pre-step/idle compaction with cooldown.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "context",
+    "compaction",
+    "budget"
+  ],
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.3.0-rc.5 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.5 <0.4.0"
+  }
+}
